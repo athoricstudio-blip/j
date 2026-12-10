@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل أكواد النقابة — السجل الكلاسيكي</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Arabic Fonts: Amiri for classic serif noir/ledger headings & Cairo for clean legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serifClassic: ['Amiri', 'Georgia', 'serif'],
+            sansClassic: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            noir: '#0d0b0a',
+            charcoal: '#161311',
+            cardDark: '#1c1815',
+            parchment: '#e8dec8',
+            brass: '#c89d54',
+            brassLight: '#e2be7a',
+            crimson: '#911000',
+            emeraldCode: '#104820',
+            amberCode: '#886400',
+            slateCop: '#253038',
+            medicBlue: '#465864',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle vintage grain & vignette background for classic noir syndicate atmosphere */
+    body {
+      background-color: #0d0b0a;
+      color: #e8dec8;
+      font-family: 'Cairo', sans-serif;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(200, 157, 84, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(145, 16, 0, 0.07) 0%, transparent 45%),
+        linear-gradient(to bottom, rgba(13, 11, 10, 0.85), rgba(10, 8, 7, 0.98));
+      min-height: 100vh;
+    }
+
+    .vintage-border {
+      border: 1px solid rgba(200, 157, 84, 0.28);
+      box-shadow:
+        inset 0 0 0 1px rgba(232, 222, 200, 0.05),
+        0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .code-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .code-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(226, 190, 122, 0.6);
+      box-shadow:
+        inset 0 0 0 1px rgba(226, 190, 122, 0.12),
+        0 14px 32px rgba(0, 0, 0, 0.72);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .toast-enter {
+      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #120f0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3a2e22;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c89d54;
+    }
+  </style>
+</head>
+<body class="selection:bg-brass/30 selection:text-brassLight antialiased">
+  <!-- Top Decorative Syndicate Bar -->
+  <div class="w-full bg-charcoal/95 border-b border-brass/25 text-xs text-parchment/75">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-brass animate-pulse"></span>
+        <span class="font-serifClassic text-sm text-brassLight">مكتب الاتصالات السري • نظام الأكواد الكلاسيكي</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] sm:text-xs text-parchment/60">
+        <span>النسخة الميدانية</span>
+        <span>•</span>
+        <span id="total-codes-counter">جاري التحميل...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero / Classic Gangster Header -->
+  <header class="relative overflow-hidden border-b border-brass/20 bg-gradient-to-b from-charcoal via-noir to-noir">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="vintage-border rounded-2xl bg-cardDark/80 p-6 sm:p-10 relative">
+        <!-- Corner ornamental accents -->
+        <div class="hidden sm:block absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-brass/50 rounded-tr-sm"></div>
+        <div class="hidden sm:block absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-brass/50 rounded-tl-sm"></div>
+        <div class="hidden sm:block absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-brass/50 rounded-br-sm"></div>
+        <div class="hidden sm:block absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-brass/50 rounded-bl-sm"></div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brass/10 border border-brass/30 text-brassLight text-xs font-semibold">
+              <!-- Vintage Emblem SVG -->
+              <svg class="w-4 h-4 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L4 6v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V6l-8-4z" />
+                <circle cx="12" cy="11" r="2.5" />
+              </svg>
+              <span>سجل العمليات والاستدعاءات</span>
+            </div>
+
+            <h1 class="font-serifClassic text-3xl sm:text-5xl font-bold text-parchment tracking-tight leading-tight">
+              أكواد العصابة والعمليات الكلاسيكية
+            </h1>
+
+            <p class="text-sm sm:text-base text-parchment/75 leading-relaxed">
+              دليل سريع ومباشر لكافة أكواد الاستدعاء، المركبات، الطوارئ، والعمليات السرية. اضغط على أيقونة النسخ أو على الكود لنسخه فوراً إلى الحافظة واستخدامه في الميدان.
+            </p>
+          </div>
+
+          <!-- Quick Stats Box -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 lg:w-60 shrink-0">
+            <div class="rounded-xl bg-noir/80 border border-brass/20 p-3.5 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-parchment/60">الأكواد المتاحة</p>
+                <p id="stats-count" class="text-xl font-extrabold text-brassLight">0</p>
+              </div>
+              <span class="w-9 h-9 rounded-lg bg-brass/15 text-brass flex items-center justify-center font-serifClassic font-bold text-lg">#</span>
+            </div>
+
+            <div class="rounded-xl bg-noir/80 border border-brass/20 p-3.5 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-parchment/60">النسخ السريع</p>
+                <p class="text-sm font-bold text-parchment">جاهز للحافظة</p>
+              </div>
+              <span class="w-9 h-9 rounded-lg bg-emerald-950/80 border border-emerald-700/40 text-emerald-300 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Controls & Directory -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-7">
+    <!-- Search & Category Filter Bar -->
+    <section aria-label="البحث والتصفية" class="vintage-border rounded-2xl bg-cardDark/90 p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row gap-3.5 items-stretch md:items-center justify-between">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="ابحث بالكود (مثل #104820 أو #911000) أو بالوظيفة (سيارة، طوارئ، تكسي، شرطة، إسعاف)..."
+            class="w-full rounded-xl bg-noir/90 border border-brass/25 focus:border-brassLight focus:outline-none text-parchment placeholder-parchment/40 pr-11 pl-10 py-3 text-sm transition"
+          />
+          <svg class="w-5 h-5 text-brass/75 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <button
+            id="clear-search-btn"
+            type="button"
+            title="مسح البحث"
+            class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-parchment/50 hover:text-brassLight p-1 rounded-lg transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Reset Filter Button -->
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="rounded-xl bg-brass/15 hover:bg-brass/25 active:scale-[0.99] border border-brass/35 text-brassLight px-4 py-3 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>عرض الكل</span>
+        </button>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="category-tabs" class="flex flex-wrap gap-2 pt-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Results Info Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+      <p id="results-summary" class="text-xs sm:text-sm text-parchment/70"></p>
+      <p class="text-xs text-brass/80">انقر على أيقونة النسخ لنسخ الكود مباشرة إلى الحافظة.</p>
+    </div>
+
+    <!-- Codes Grid -->
+    <section id="codes-grid" aria-label="قائمة الأكواد" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <!-- Code cards injected by JavaScript -->
+    </section>
+
+    <!-- Empty State (shown when search/filter yields 0 results) -->
+    <div id="empty-state" class="hidden vintage-border rounded-2xl bg-cardDark/80 p-10 text-center space-y-3">
+      <div class="w-12 h-12 mx-auto rounded-full bg-brass/10 border border-brass/30 text-brassLight flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+      </div>
+      <h2 class="font-serifClassic text-2xl text-parchment">لم يتم العثور على أي كود مطابق</h2>
+      <p class="text-sm text-parchment/65 max-w-md mx-auto">
+        جرّب البحث بكلمة أخرى أو اختر تصنيفاً مختلفاً للوصول إلى أحد الأكواد الخمسة المعتمدة.
+      </p>
+      <button
+        id="empty-reset-btn"
+        type="button"
+        class="mt-2 inline-flex items-center gap-2 rounded-xl bg-brass text-noir font-bold px-5 py-2.5 text-sm hover:bg-brassLight transition"
+      >
+        إعادة ضبط العرض
+      </button>
+    </div>
+  </main>
+
+  <!-- Classic Footer -->
+  <footer class="border-t border-brass/20 bg-charcoal/90 mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-parchment/60">
+      <p class="font-serifClassic text-sm text-brassLight/90">
+        النقابة الكلاسيكية • السجل المعتمد للأكواد الخمسة
+      </p>
+      <p>اضغط على أيقونة النسخ لنسخ الكود إلى الحافظة فوراً</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container (No browser alert() used) -->
+  <div id="toast-container" class="fixed bottom-5 left-5 right-5 sm:right-auto sm:left-6 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <script>
+    /**
+     * Exact five codes requested by the user with their exact Arabic titles and functions.
+     * No extra codes are included.
+     */
+    const CODES_DATA = [
+      {
+        code: '#104820',
+        title: 'رسبون سيارة عادية.',
+        category: 'vehicles',
+        categoryLabel: 'المركبات والنقل',
+        badgeColor: '#104820',
+        description: 'رسبون سيارة عادية.'
+      },
+      {
+        code: '#911000',
+        title: 'إرسال أو استدعاء الطوارئ.',
+        category: 'emergency',
+        categoryLabel: 'الطوارئ والإسعاف',
+        badgeColor: '#911000',
+        description: 'إرسال أو استدعاء الطوارئ.'
+      },
+      {
+        code: '#886400',
+        title: 'استدعاء تكسي.',
+        category: 'vehicles',
+        categoryLabel: 'المركبات والنقل',
+        badgeColor: '#886400',
+        description: 'استدعاء تكسي.'
+      },
+      {
+        code: '#253038',
+        title: 'رسبون دورية شرطة أو نقطة تفتيش.',
+        category: 'law',
+        categoryLabel: 'الشرطة والتفتيش',
+        badgeColor: '#253038',
+        description: 'رسبون دورية شرطة أو نقطة تفتيش.'
+      },
+      {
+        code: '#465864',
+        title: 'رسبون إسعاف أو سيارة خدمة ميدانية.',
+        category: 'emergency',
+        categoryLabel: 'الطوارئ والإسعاف',
+        badgeColor: '#465864',
+        description: 'رسبون إسعاف أو سيارة خدمة ميدانية.'
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', label: 'جميع الأكواد' },
+      { id: 'vehicles', label: 'المركبات والنقل' },
+      { id: 'emergency', label: 'الطوارئ والإسعاف' },
+      { id: 'law', label: 'الشرطة والتفتيش' }
+    ];
+
+    // Application state
+    const state = {
+      activeCategory: 'all',
+      searchQuery: '',
+      lastCopiedCode: null
+    };
+
+    // DOM elements
+    const codesGrid = document.getElementById('codes-grid');
+    const categoryTabs = document.getElementById('category-tabs');
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+    const emptyResetBtn = document.getElementById('empty-reset-btn');
+    const emptyState = document.getElementById('empty-state');
+    const resultsSummary = document.getElementById('results-summary');
+    const totalCodesCounter = document.getElementById('total-codes-counter');
+    const statsCount = document.getElementById('stats-count');
+    const toastContainer = document.getElementById('toast-container');
+
+    /**
+     * Renders category filter buttons dynamically.
+     */
+    function renderCategoryTabs() {
+      categoryTabs.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const count =
+          cat.id === 'all'
+            ? CODES_DATA.length
+            : CODES_DATA.filter((item) => item.category === cat.id).length;
+
+        const isActive = state.activeCategory === cat.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.category = cat.id;
+        btn.className = [
+          'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 border',
+          isActive
+            ? 'bg-brass text-noir border-brassLight shadow-md'
+            : 'bg-noir/75 text-parchment/80 border-brass/20 hover:border-brass/50 hover:text-brassLight'
+        ].join(' ');
+
+        btn.innerHTML = `
+          <span>${cat.label}</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded-md ${
+            isActive ? 'bg-noir/20 text-noir font-bold' : 'bg-brass/10 text-brassLight'
+          }">${count}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.activeCategory = cat.id;
+          renderCategoryTabs();
+          renderCodes();
+        });
+
+        categoryTabs.appendChild(btn);
+      });
+    }
+
+    /**
+     * Filters CODES_DATA based on active category and search query.
+     */
+    function getFilteredCodes() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return CODES_DATA.filter((item) => {
+        const matchesCategory =
+          state.activeCategory === 'all' || item.category === state.activeCategory;
+
+        const matchesSearch =
+          !q ||
+          item.code.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.categoryLabel.toLowerCase().includes(q) ||
+          (item.tag && item.tag.toLowerCase().includes(q));
+
+        return matchesCategory && matchesSearch;
+      });
+    }
+
+    /**
+     * Copies text to clipboard using Clipboard API with reliable execCommand fallback.
+     */
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {
+        // Fallback below if restricted by iframe sandbox
+      }
+
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const successful = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return successful;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    /**
+     * Displays a classic non-blocking toast notification.
+     */
+    function showToast(code, title, success = true) {
+      const toast = document.createElement('div');
+      toast.className = [
+        'toast-enter pointer-events-auto rounded-xl border p-3.5 shadow-2xl flex items-center justify-between gap-3',
+        success
+          ? 'bg-charcoal/95 border-brass/50 text-parchment'
+          : 'bg-red-950/95 border-red-500/50 text-red-100'
+      ].join(' ');
+
+      toast.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-8 h-8 rounded-lg ${
+            success ? 'bg-brass/20 text-brassLight border border-brass/40' : 'bg-red-900/50 text-red-200'
+          } flex items-center justify-center shrink-0">
+            ${
+              success
+                ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>`
+                : `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>`
+            }
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-bold ${success ? 'text-brassLight' : 'text-red-200'}">
+              ${success ? `تم نسخ الكود ${code} إلى الحافظة` : 'تعذر النسخ تلقائياً'}
+            </p>
+            <p class="text-xs text-parchment/75 truncate">${title}</p>
+          </div>
+        </div>
+      `;
+
+      toastContainer.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.22s ease';
+        setTimeout(() => toast.remove(), 240);
+      }, 2500);
+    }
+
+    /**
+     * Renders the filtered code cards into the grid.
+     */
+    function renderCodes() {
+      const filtered = getFilteredCodes();
+      codesGrid.innerHTML = '';
+
+      // Update summary text
+      const activeCatObj = CATEGORIES.find((c) => c.id === state.activeCategory);
+      const catText = activeCatObj && activeCatObj.id !== 'all' ? ` في قسم "${activeCatObj.label}"` : '';
+      const searchText = state.searchQuery.trim() ? ` عن "${state.searchQuery.trim()}"` : '';
+      resultsSummary.textContent = `عرض ${filtered.length} من أصل ${CODES_DATA.length} كود${catText}${searchText}`;
+
+      if (filtered.length === 0) {
+        codesGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      codesGrid.classList.remove('hidden');
+
+      filtered.forEach((item) => {
+        const isCopied = state.lastCopiedCode === item.code;
+
+        const card = document.createElement('article');
+        card.className =
+          'code-card vintage-border rounded-2xl bg-cardDark/90 p-5 flex flex-col justify-between gap-4 relative overflow-hidden';
+
+        card.innerHTML = `
+          <!-- Top subtle accent line -->
+          <div class="absolute top-0 inset-x-0 h-1" style="background: linear-gradient(90deg, transparent, ${item.badgeColor}, rgba(200,157,84,0.65), transparent);"></div>
+
+          <div class="space-y-3">
+            <!-- Code Pill & Copy Button Row -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-2.5">
+                <span
+                  class="px-3.5 py-1.5 rounded-xl font-mono text-base sm:text-lg font-extrabold tracking-wider text-white shadow-inner border border-white/15 select-all"
+                  style="background-color: ${item.badgeColor};"
+                >${item.code}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-brass/10 text-brassLight border border-brass/25">
+                  ${item.tag}
+                </span>
+              </div>
+
+              <!-- Copy Icon Button -->
+              <button
+                type="button"
+                data-copy-code="${item.code}"
+                data-copy-title="${item.title}"
+                title="نسخ الكود ${item.code}"
+                aria-label="نسخ الكود ${item.code}"
+                class="copy-btn group inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                  isCopied
+                    ? 'bg-emerald-900/70 border-emerald-400/50 text-emerald-200'
+                    : 'bg-noir/85 hover:bg-brass/20 border-brass/30 hover:border-brassLight text-parchment hover:text-brassLight'
+                }"
+              >
+                ${
+                  isCopied
+                    ? `<svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                         <path d="M20 6L9 17l-5-5" />
+                       </svg>
+                       <span>تم النسخ</span>`
+                    : `<svg class="w-4 h-4 text-brass group-hover:text-brassLight transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                         <rect x="9" y="9" width="13" height="13" rx="2" />
+                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                       </svg>
+                       <span>نسخ</span>`
+                }
+              </button>
+            </div>
+
+            <!-- Function Title -->
+            <h2 class="font-serifClassic text-xl sm:text-2xl font-bold text-parchment leading-snug">
+              ${item.title}
+            </h2>
+
+            <!-- Description -->
+            <p class="text-xs sm:text-sm text-parchment/75 leading-relaxed">
+              ${item.description}
+            </p>
+          </div>
+
+          <!-- Footer Category Label -->
+          <div class="pt-3 border-t border-brass/15 flex items-center justify-between text-xs text-parchment/55">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full" style="background-color: ${item.badgeColor}; border: 1px solid rgba(226,190,122,0.5);"></span>
+              ${item.categoryLabel}
+            </span>
+            <span class="text-[11px] text-brass/70 font-semibold">${item.featured ? 'كود معتمد' : 'إضافي'}</span>
+          </div>
+        `;
+
+        codesGrid.appendChild(card);
+      });
+
+      // Attach click handlers for copy buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const code = btn.getAttribute('data-copy-code');
+          const title = btn.getAttribute('data-copy-title');
+          const ok = await copyToClipboard(code);
+          if (ok) {
+            state.lastCopiedCode = code;
+            renderCodes();
+            showToast(code, title, true);
+          } else {
+            showToast(code, title, false);
+          }
+        });
+      });
+    }
+
+    /**
+     * Resets all search and category filters.
+     */
+    function resetAllFilters() {
+      state.activeCategory = 'all';
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCategoryTabs();
+      renderCodes();
+    }
+
+    // Event Listeners
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      renderCodes();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCodes();
+      searchInput.focus();
+    });
+
+    resetFiltersBtn.addEventListener('click', resetAllFilters);
+    emptyResetBtn.addEventListener('click', resetAllFilters);
+
+    // Initialize UI
+    function init() {
+      totalCodesCounter.textContent = `${CODES_DATA.length} كود مسجل`;
+      statsCount.textContent = CODES_DATA.length;
+      renderCategoryTabs();
+      renderCodes();
+    }
+
+    init();
+  </script>
+</body>
+</html>
